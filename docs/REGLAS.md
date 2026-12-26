@@ -19,6 +19,34 @@ modelo de pago por su cuenta.
 
 Más detalle de módulos y hooks en [`ARQUITECTURA.md`](ARQUITECTURA.md).
 
+## Clasificador local (Ollama) y categor?as
+
+La cadena por defecto es `["local"]`. El clasificador local usa Ollama en
+`http://127.0.0.1:11434/api/generate` con el modelo
+`hf.co/katanemo/Arch-Router-1.5B.gguf:latest` (configurable con `options.local`).
+El modelo est? entrenado para enrutar la conversaci?n a rutas con nombre: las rutas
+`trivial`, `research`, `implement` y `hard` se traducen a esfuerzo.
+
+| Categor?a | Esfuerzo base |
+|---|---|
+| `trivial`, `research` | `low` |
+| `implement` | `medium` |
+| `hard` | `high` |
+
+Despu?s se aplican techo, `allowRaise`, historial, aprendizaje y piso de sesi?n.
+Si el clasificador local no responde, se usa el siguiente clasificador de `chain`
+(remoto opt-in) o el perfil est?tico del agente. La categor?a se guarda en el diario
+como `taskCategory` / `source`.
+
+## Autoaprendizaje
+
+El router aprende de correcciones expl?citas y de pedidos repetidos: sube un
+escal?n el piso del agente (y de subagentes recientes) y lo baja tras 3 turnos
+limpios. La clave es `agente#naturaleza` sin incluir el modelo. Los modelos free no
+se clasifican ni aprenden. Detalle y estado local en
+[`APRENDIZAJE.md`](APRENDIZAJE.md).
+
+
 ## Configuración de roles
 
 La clasificación de agentes es configurable en `options.agents`:

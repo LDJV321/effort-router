@@ -166,6 +166,39 @@ flowchart LR
 Detalle de m?dulos, hooks y estado local en
 [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md).
 
+### Clasificador local (Ollama)
+
+La cadena por defecto es **local** (`chain: ["local"]`), as? que la mayor?a de las
+decisiones de razonamiento se clasifican en la propia m?quina:
+
+- **Modelo por defecto:** `hf.co/katanemo/Arch-Router-1.5B.gguf:latest`.
+- **Endpoint por defecto:** `http://127.0.0.1:11434/api/generate`.
+- **Por qu? se usa:** es un modelo de enrutado entrenado para asignar una
+  conversaci?n a rutas definidas, no para responder. Las rutas coinciden con las
+  categor?as del router: `trivial`, `research`, `implement` y `hard`.
+- **Privacidad:** corre en local, sin API key y sin sacar el mensaje de la m?quina;
+  el clasificador remoto es opt-in.
+- **Contexto acotado:** se env?an como m?ximo 8 turnos de 700 caracteres y 3.000
+  caracteres del mensaje actual, dentro de la ventana de 4K del modelo.
+- **Rapidez:** con `keepAlive: "10m"` el modelo queda cargado y responde en
+  d?cimas de segundo; en fr?o puede tardar m?s, por eso hay `warmOnStart` y
+  timeout configurable.
+- **Configuraci?n:** `options.local.url`, `options.local.model`,
+  `options.local.timeoutMs`, `options.local.keepAlive`, `options.local.warmOnStart`.
+- **Si Ollama no est? instalado o el modelo falla:** el router no se bloquea; pasa
+  al siguiente clasificador de `chain` o al perfil est?tico del agente.
+
+La categor?a se traduce en esfuerzo:
+
+| Categor?a | Esfuerzo base |
+|---|---|
+| `trivial`, `research` | `low` |
+| `implement` | `medium` |
+| `hard` | `high` |
+
+Despu?s se aplican techo (`ceiling: "high"`), `allowRaise`, historial, aprendizaje
+y piso de sesi?n.
+
 ## Ahorro medido: con router vs sin router
 
 ![Resumen de ahorro medido](docs/assets/ahorro-resumen.svg)
@@ -208,6 +241,35 @@ Tambi?n se midi? que **28,4 %** de las decisiones primarias (1.072 de 3.780) baj
 el nivel de esfuerzo respecto al previo. Es un porcentaje de uso, no de coste.
 Metodolog?a completa, l?mites y definiciones en [`docs/AHORRO.md`](docs/AHORRO.md).
 
+## Autoaprendizaje
+
+El router aprende de las correcciones del usuario para subir el **piso de esfuerzo**
+de un agente. Todo es local: se guarda en `learn.json` y en el diario, sin
+telemetr?a.
+
+- **Se?ales:** correcci?n expl?cita (?no?, ?mal?, ?no era eso?, ?otra vez??) o
+  repetici?n del mismo pedido; un turno sin ninguna de las dos se considera limpio.
+- **Cambio:** cada correcci?n sube un escal?n del piso (`low ? medium ? high ?
+  xhigh`, m?ximo 3); tras 3 turnos limpios consecutivos baja un escal?n.
+- **Clave:** `agente#naturaleza` sin incluir el modelo, para que sobreviva a la
+  rotaci?n de modelos.
+- **Subagentes:** si hubo delegaciones recientes, la correcci?n tambi?n sube el
+  piso de esos subagentes.
+- **L?mites:** los free no se clasifican/aprenden; el ?ltimo prompt se guarda solo
+  localmente para detectar repetici?n y no se publica.
+
+Detalle del algoritmo, estado guardado y l?mites en
+[`docs/APRENDIZAJE.md`](docs/APRENDIZAJE.md).
+
+```mermaid
+flowchart LR
+  P[Prompt] --> Q{?Correcci?n o repetici?n?}
+  Q -->|S?| U[Subir piso]
+  Q -->|No| D[Decay tras 3 turnos]
+  U --> F[Piso aplicado]
+  D --> F
+```
+
 ## Pruebas
 
 El arn?s de pruebas no necesita red ni servidor vivo:
@@ -242,8 +304,9 @@ effort-router/
 ## Documentaci?n
 
 - [`docs/REGLAS.md`](docs/REGLAS.md) ? reglas R1?R19, flujo de decisi?n y roles de agentes.
-- [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md) ? m?dulos, hooks, estado local y privacidad.
+- [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md) ? m?dulos, hooks, estado local, clasificador local y privacidad.
 - [`docs/AHORRO.md`](docs/AHORRO.md) ? metodolog?a ?con router vs sin router?, tablas y l?mites.
+- [`docs/APRENDIZAJE.md`](docs/APRENDIZAJE.md) ? autoaprendizaje por correcciones, decay y estado local.
 - [`docs/PRUEBAS.md`](docs/PRUEBAS.md) ? 13 probes, cobertura y c?mo ejecutar las pruebas.
 - [`skills/effort-router/SKILL.md`](skills/effort-router/SKILL.md) ? skill para agentes.
 
