@@ -27,7 +27,7 @@ selección: el router nunca elige un modelo de pago por su cuenta.
   archivos relevantes (`.jpg`, `.png`, screenshot, mockup, contact sheet…) para que
   se activen visión (R4) y la estimación de tamaño/dificultad.
 - Usa el agente adecuado:
-- Agentes configurados como `writers` (por defecto el subagente gen?rico `general`): se enrutan por capacidad y tama?o.
+- Agentes configurados como `writers` (por defecto el subagente genérico `general`): se enrutan por capacidad y tamaño.
 - Agentes configurados como `bounded` (por defecto `explore`): se tratan como tareas acotadas.
 - Agentes del sistema (`build`, `plan` y auxiliares) y desconocidos: no se tocan por defecto. Los roles se configuran en `options.agents`.
 - Si el usuario pide un **modelo concreto**, pásalo en el input de la tool:
