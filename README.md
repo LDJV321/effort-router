@@ -23,7 +23,7 @@ selección: el router nunca escala por su cuenta a un modelo de pago.
 - **Máximo razonamiento real:** aplica la variante máxima que acepta el modelo elegido
   (nivel de esfuerzo, `thinking` o `default`) y la persiste en la sesión.
 - **Rotación ante fallos:** EOL/410, cupo free, timeouts, errores internos y caídas de
-  proveedor; memoria de fallidos por sesión, preferencia por otro proveedor y fallback
+  proveedor; memoria de fallidos por sesión, preferencia por otro origen y fallback
   al modelo real del padre. Un modelo de pago del padre o pedido explícitamente no se
   rota.
 - **Aprendizaje y piso de sesión:** las correcciones repetidas del usuario alimentan
@@ -141,26 +141,76 @@ Valores por defecto en `opencode.jsonc` → `plugins` → `options`:
 Si se a?ade el clasificador remoto a `chain`, el mensaje actual y parte del historial se env?an a
 servicio remoto de clasificación; por defecto no sale nada de la máquina.
 
-## Ahorro medido
+## Arquitectura
 
-En una muestra agregada de **25 d?as (4 semanas)** de uso del router:
+![Arquitectura de los dos routers](docs/assets/arquitectura.svg)
 
-| Periodo | Ahorro ponderado estimado |
-|---|---:|
-| Semana 1 | 82,5 % |
-| Semana 2 | 100,0 % |
-| Semana 3 | 86,7 % |
-| Semana 4 | 78,3 % |
-| **Periodo completo** | **81,2 %** |
+El plugin tiene dos decisiones independientes:
 
-El ahorro ponderado compara el coste real con el escenario contrafactual sin router.
-Tambi?n se midi? que el **28,4 %** de las decisiones primarias bajaron el nivel de
-esfuerzo respecto al previo. Son porcentajes agregados; no se publican importes ni
+- **Router de subagentes:** elige un modelo free para una delegaci?n y le aplica su
+  variante m?xima. Los roles de agentes son configurables (`writers`, `bounded`,
+  `visual`); nunca elige un modelo de pago autom?ticamente.
+- **Router de razonamiento:** decide el nivel de esfuerzo de la sesi?n primaria y de
+  las hijas con modelo de pago, usando clasificador local/remoto opt-in, historial,
+  aprendizaje y piso de sesi?n.
+
+```mermaid
+flowchart LR
+  A[Sesi?n primaria] --> B[Router de razonamiento]
+  D[Tool subagent] --> E[Router de subagentes]
+  E --> F[Sesi?n hija free]
+  G[Retry] -.-> B
+  G -.-> F
+```
+
+Detalle de m?dulos, hooks y estado local en
+[`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md).
+
+## Ahorro medido: con router vs sin router
+
+![Resumen de ahorro medido](docs/assets/ahorro-resumen.svg)
+
+![Ahorro semanal: sin router 100 % vs con router](docs/assets/ahorro-vs.svg)
+
+La comparaci?n responde a **??cu?nto costar?a sin el router??**: el escenario **sin
+router** valora los mismos tokens en el modelo de pago que ten?a la sesi?n padre al
+crear la hija; el escenario **con router** es el coste real de esa hija. El ahorro
+se expresa como porcentaje del escenario sin router; no se publican importes ni
 datos individuales.
+
+```text
+coste_real_vs_sin_router = coste_real / coste_sin_router ? 100
+ahorro_%                 = 100 ? coste_real_vs_sin_router
+```
+
+### Periodo medido: 2?26 dic 2026 (25 d?as, 4 semanas)
+
+| Semana | Sesiones hijas | En free (todas) | Con padre de pago | Free de esas | Coste real vs sin router | Ahorro % |
+|---|---:|---:|---:|---:|---:|---:|
+| 2?6 dic 2026 | 77 | 60 (77,9 %) | 77 | 60 (77,9 %) | 17,5 % | **82,5 %** |
+| 7?13 dic 2026 | 675 | 675 (100 %) | 8 | 8 (100 %) | 0 % | **100 %** |
+| 14?20 dic 2026 | 307 | 298 (97,1 %) | 54 | 45 (83,3 %) | 13,3 % | **86,7 %** |
+| 21?26 dic 2026 | 122 | 108 (88,5 %) | 84 | 70 (83,3 %) | 21,7 % | **78,3 %** |
+| **Total 25 d?as** | **1.181** | **1.141 (96,6 %)** | **223** | **183 (82,1 %)** | **18,8 %** | **81,2 %** |
+
+- **Sin router** = 100 % en cada fila (escenario base).
+- **Con padre de pago** es el denominador del ahorro; las hijas con padre free se
+  cuentan aparte porque tampoco habr?an costado en el escenario base.
+- **Free de esas** indica cu?ntas de las hijas con padre de pago corrieron en free.
+- **Coste real vs sin router** es el coste real como porcentaje del escenario base.
+- **Ahorro %** es `100 ? coste_real_vs_sin_router`.
+
+En una muestra de control identificada directamente por el diario (**61 sesiones
+hijas, 24?26 dic**), 49 corrieron en free (80,3 %) y el ahorro ponderado fue **65,2 %**.
+No se suma a la tabla: esas sesiones ya est?n incluidas en el periodo.
+
+Tambi?n se midi? que **28,4 %** de las decisiones primarias (1.072 de 3.780) bajaron
+el nivel de esfuerzo respecto al previo. Es un porcentaje de uso, no de coste.
+Metodolog?a completa, l?mites y definiciones en [`docs/AHORRO.md`](docs/AHORRO.md).
 
 ## Pruebas
 
-El arnés de pruebas no necesita red ni servidor vivo:
+El arn?s de pruebas no necesita red ni servidor vivo:
 
 ```bash
 node tests/run.mjs
@@ -168,28 +218,33 @@ node tests/run.mjs
 npm test
 ```
 
-El runner crea automáticamente un stub de `@opencode/plugin` en `node_modules` si falta
-y ejecuta probes independientes con estado en el directorio temporal del sistema.
-Cubre enrutado free/pago, toggles, persistencia de variante, correcciones,
-rotación/retries, clasificación, modelos sin niveles de esfuerzo (`thinking`/`default`)
-y comprobaciones de seguridad.
+El runner crea autom?ticamente un stub de `@opencode/plugin` en `node_modules` si
+falta y ejecuta **13 probes** independientes con estado en el directorio temporal
+del sistema. Resultado actual: **13/13 probes OK, 138 checks OK**. Cubre enrutado
+free/pago, roles de agentes configurables, toggles, persistencia de variante,
+correcciones, rotaci?n/retries, clasificaci?n, modelos sin niveles de esfuerzo
+(`thinking`/`default`) y comprobaciones de seguridad. Tabla de probes, cobertura y
+c?mo a?adir nuevos tests en [`docs/PRUEBAS.md`](docs/PRUEBAS.md).
 
 ## Estructura del repositorio
 
 ```text
 effort-router/
-├── src/                      # Código del plugin (TypeScript, sin compilación)
-├── tests/                    # Arnés sin red y probes
-├── skills/effort-router/     # Skill para agentes + referencias
-├── package.json
-├── LICENSE
-└── README.md
+??? src/                      # C?digo del plugin (TypeScript, sin compilaci?n)
+??? tests/                    # Arn?s sin red y 13 probes
+??? skills/effort-router/     # Skill para agentes + referencias
+??? docs/                     # Reglas, arquitectura, ahorro, pruebas y SVG
+??? package.json
+??? LICENSE
+??? README.md
 ```
 
 ## Documentaci?n
 
-- [`docs/REGLAS.md`](docs/REGLAS.md) ? reglas R1?R19 y configuraci?n de roles de agentes.
-- [`docs/PRUEBAS.md`](docs/PRUEBAS.md) ? probes, cobertura y c?mo ejecutar las pruebas.
+- [`docs/REGLAS.md`](docs/REGLAS.md) ? reglas R1?R19, flujo de decisi?n y roles de agentes.
+- [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md) ? m?dulos, hooks, estado local y privacidad.
+- [`docs/AHORRO.md`](docs/AHORRO.md) ? metodolog?a ?con router vs sin router?, tablas y l?mites.
+- [`docs/PRUEBAS.md`](docs/PRUEBAS.md) ? 13 probes, cobertura y c?mo ejecutar las pruebas.
 - [`skills/effort-router/SKILL.md`](skills/effort-router/SKILL.md) ? skill para agentes.
 
 ## Licencia

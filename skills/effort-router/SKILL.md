@@ -51,7 +51,7 @@ hace solo y el resultado llega como `<background-result>`.
   (`provider.internal`, p.ej. safety screening) → margen de `maxAttempts: 3` y luego
   rota.
 - En una misma sesión, un modelo que ya falló no se reintenta durante **60 min**,
-  aunque su cooldown global haya expirado. Se prefiere otro proveedor si la capacidad
+  aunque su cooldown global haya expirado. Se prefiere otro origen si la capacidad
   es parecida. Si no quedan candidatos nuevos, se vuelve al modelo **real del padre**.
 - Un subagente que corre sobre el **modelo de pago del padre** (o un pago pedido) no
   se rota a otro pago: `retry-skip`. Lo maneja el padre.

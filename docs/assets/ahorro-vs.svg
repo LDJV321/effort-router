@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430" role="img" aria-label="Gráfico de ahorro con router vs sin router">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="920" height="430" rx="24" fill="url(#bg)"/>
+  <text x="42" y="52" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700">Ahorro estimado: con router vs sin router</text>
+  <text x="42" y="78" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">25 días · 4 semanas · porcentaje relativo al coste que habría tenido sin el router (base 100 %)</text>
+
+  <!-- leyenda -->
+  <rect x="610" y="40" width="14" height="14" rx="3" fill="#64748b"/>
+  <text x="632" y="52" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">Sin router (100 %)</text>
+  <rect x="758" y="40" width="14" height="14" rx="3" fill="#2dd4bf"/>
+  <text x="780" y="52" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="12">Con router</text>
+
+  <!-- eje -->
+  <line x1="82" y1="104" x2="82" y2="334" stroke="#334155" stroke-width="1"/>
+  <line x1="82" y1="334" x2="868" y2="334" stroke="#334155" stroke-width="1"/>
+  <g fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="11">
+    <text x="68" y="338" text-anchor="end">0 %</text>
+    <text x="68" y="284" text-anchor="end">25 %</text>
+    <text x="68" y="229" text-anchor="end">50 %</text>
+    <text x="68" y="174" text-anchor="end">75 %</text>
+    <text x="68" y="119" text-anchor="end">100 %</text>
+  </g>
+  <g stroke="#1e293b" stroke-width="1" stroke-dasharray="4 5">
+    <line x1="82" y1="276" x2="868" y2="276"/>
+    <line x1="82" y1="222" x2="868" y2="222"/>
+    <line x1="82" y1="168" x2="868" y2="168"/>
+    <line x1="82" y1="114" x2="868" y2="114"/>
+  </g>
+
+  <!-- grupos: base y=334, altura total=220 (100%) -->
+  <!-- Semana 1: 17.5% => 38.5px -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="114" y="114" width="40" height="220" rx="4" fill="#475569"/>
+    <rect x="162" y="295.5" width="40" height="38.5" rx="4" fill="url(#teal)"/>
+    <text x="134" y="106" text-anchor="middle" fill="#cbd5e1" font-size="10">100 %</text>
+    <text x="182" y="287" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="700">17,5 %</text>
+    <text x="158" y="358" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">Semana 1</text>
+    <text x="158" y="375" text-anchor="middle" fill="#94a3b8" font-size="10">2–6 dic</text>
+    <rect x="118" y="388" width="80" height="22" rx="11" fill="#052e2b" stroke="#115e59"/>
+    <text x="158" y="403" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="700">Ahorro 82,5 %</text>
+
+    <!-- Semana 2: 0% -->
+    <rect x="292" y="114" width="40" height="220" rx="4" fill="#475569"/>
+    <rect x="340" y="331" width="40" height="3" rx="1.5" fill="url(#teal)"/>
+    <text x="312" y="106" text-anchor="middle" fill="#cbd5e1" font-size="10">100 %</text>
+    <text x="360" y="323" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="700">0 %</text>
+    <text x="336" y="358" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">Semana 2</text>
+    <text x="336" y="375" text-anchor="middle" fill="#94a3b8" font-size="10">7–13 dic</text>
+    <rect x="296" y="388" width="80" height="22" rx="11" fill="#052e2b" stroke="#115e59"/>
+    <text x="336" y="403" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="700">Ahorro 100 %</text>
+
+    <!-- Semana 3: 13.3% => 29.3px -->
+    <rect x="470" y="114" width="40" height="220" rx="4" fill="#475569"/>
+    <rect x="518" y="304.7" width="40" height="29.3" rx="4" fill="url(#teal)"/>
+    <text x="490" y="106" text-anchor="middle" fill="#cbd5e1" font-size="10">100 %</text>
+    <text x="538" y="296" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="700">13,3 %</text>
+    <text x="514" y="358" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">Semana 3</text>
+    <text x="514" y="375" text-anchor="middle" fill="#94a3b8" font-size="10">14–20 dic</text>
+    <rect x="474" y="388" width="80" height="22" rx="11" fill="#052e2b" stroke="#115e59"/>
+    <text x="514" y="403" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="700">Ahorro 86,7 %</text>
+
+    <!-- Semana 4: 21.7% => 47.7px -->
+    <rect x="648" y="114" width="40" height="220" rx="4" fill="#475569"/>
+    <rect x="696" y="286.3" width="40" height="47.7" rx="4" fill="url(#teal)"/>
+    <text x="668" y="106" text-anchor="middle" fill="#cbd5e1" font-size="10">100 %</text>
+    <text x="716" y="278" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="700">21,7 %</text>
+    <text x="692" y="358" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">Semana 4</text>
+    <text x="692" y="375" text-anchor="middle" fill="#94a3b8" font-size="10">21–26 dic</text>
+    <rect x="652" y="388" width="80" height="22" rx="11" fill="#052e2b" stroke="#115e59"/>
+    <text x="692" y="403" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="700">Ahorro 78,3 %</text>
+
+    <!-- Total: 18.8% => 41.4px -->
+    <line x1="784" y1="104" x2="784" y2="334" stroke="#334155" stroke-width="1" stroke-dasharray="3 4"/>
+    <rect x="798" y="114" width="40" height="220" rx="4" fill="#475569"/>
+    <rect x="846" y="292.6" width="40" height="41.4" rx="4" fill="url(#teal)"/>
+    <text x="818" y="106" text-anchor="middle" fill="#cbd5e1" font-size="10">100 %</text>
+    <text x="866" y="284" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="700">18,8 %</text>
+    <text x="838" y="358" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Total</text>
+    <text x="838" y="375" text-anchor="middle" fill="#94a3b8" font-size="10">25 días</text>
+    <rect x="790" y="388" width="96" height="22" rx="11" fill="#052e2b" stroke="#115e59"/>
+    <text x="838" y="403" text-anchor="middle" fill="#5eead4" font-size="11" font-weight="700">Ahorro 81,2 %</text>
+  </g>
+</svg>

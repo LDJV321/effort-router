@@ -13,7 +13,13 @@ Este documento resume las reglas públicas del plugin. La implementación está 
 Regla base: **free → máximo; pago → clasificador**. El router nunca elige un
 modelo de pago por su cuenta.
 
-## Roles de agentes
+## Flujo de decisión
+
+![Flujo de decisión](assets/flujo-decision.svg)
+
+Más detalle de módulos y hooks en [`ARQUITECTURA.md`](ARQUITECTURA.md).
+
+## Configuración de roles
 
 La clasificación de agentes es configurable en `options.agents`:
 
@@ -67,7 +73,7 @@ No hay nombres de agentes personalizados en el código: se configuran en `option
   - Fallo tras correr: margen de `maxAttempts` y luego rota.
   - Conserva visión y herramientas del fallido.
   - Evita repetir modelos fallidos en la misma sesión durante una ventana de tiempo.
-  - Prefiere otro proveedor cuando la capacidad es parecida.
+  - Prefiere otro origen cuando la capacidad es parecida.
   - Sin reemplazo: vuelve al modelo real del padre. Nunca escala a pago nuevo.
   - Un modelo de pago del padre o pedido explícitamente no se rota (`retry-skip`).
 - **R15 — Rapidez.** Criterio opcional y débil (`speedBias`: `off`, `soft`, `strong`).
@@ -101,6 +107,6 @@ No hay nombres de agentes personalizados en el código: se configuran en `option
 }
 ```
 
-La cadena por defecto usa solo el clasificador local. El clasificador remoto
-(`jev`) es opt-in en `chain`; activarlo envía el mensaje actual y parte del historial
-a un servicio externo.
+La cadena por defecto usa solo el clasificador local. El clasificador remoto es
+opt-in en `chain`; activarlo env?a el mensaje actual y parte del historial a un
+servicio externo.

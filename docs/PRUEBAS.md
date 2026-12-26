@@ -24,7 +24,7 @@ sistema. El plugin se ejecuta con Node 24 quitando tipos (sin compilación).
 | `probe-toggles.mjs` | `childMaxEffort` y `freeMax` en sus combinaciones |
 | `probe-variant-persist.mjs` | Variante real aplicada y persistida en sesión |
 | `probe-fixes.mjs` | Rotación con visión, EOL, detalle de errores y diario |
-| `probe-cycle.mjs` | Evitar ciclos de retry, TTL por sesión y preferencia de proveedor |
+| `probe-cycle.mjs` | Evitar ciclos de retry, TTL por sesión y preferencia de otro origen |
 | `probe-goactive.mjs` | Rotación inmediata ante cuota agotada |
 | `probe-clasificacion.mjs` | Clasificación de errores a estados de salud |
 | `probe-eol.mjs` | End-of-life (410) excluye 24 h e ignora `#variant` |

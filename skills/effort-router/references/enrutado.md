@@ -47,7 +47,7 @@ piso de sesión.
     → rota al primer fallo;
   - error tras correr (timeout/interno) → `maxAttempts` (3) y luego rota;
   - conserva rasgos del fallido (`vision`, `tools`, `maxEffort`, contexto ≥200K);
-  - reemplazo: preferir otro proveedor si la capacidad está a ≤2.5; en la misma
+  - reemplazo: preferir otro origen si la capacidad está a ≤2.5; en la misma
     sesión **no repetir** un modelo fallido durante **60 min** aunque su cooldown
     global expire; si no quedan candidatos, `retry-parent` al modelo **real** del
     padre;
@@ -78,7 +78,7 @@ piso de sesión.
   - `pool` / `leave` + `why`: decisión de subagente;
   - `child-max`: hijo free al máximo (`effort` = nivel del modelo);
   - `free-max`: free al máximo (`primaria free` / `subagente free`);
-  - `jev`, `local`, `static`, `cache`, `... + learn`, `... + hold/floor`: router de
+  - `remoto`, `local`, `static`, `cache`, `... + learn`, `... + hold/floor`: router de
     razonamiento;
   - `retry-never-ran`, `retry-ran`, `retry-switch`, `retry-parent`, `retry-skip`,
     `retry-exhausted`.

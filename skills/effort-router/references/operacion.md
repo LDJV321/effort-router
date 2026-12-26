@@ -4,7 +4,7 @@
 
 | Comando | Qué hace |
 |---|---|
-| `/effort-router` | Muestra modelo real de la sesión, última decisión (`source`, `effort`, `previous`, `model`, `why`, latencia), historial reciente y estado de clasificadores (Jev/Ollama). |
+| `/effort-router` | Muestra modelo real de la sesión, última decisión (`source`, `effort`, `previous`, `model`, `why`, latencia), historial reciente y estado de clasificadores remoto/local. |
 | `/effort-router-modelos` | Fuerza relectura del catálogo y muestra cuántos modelos free válidos entran al pool y los 5 primeros. |
 | `/effort-router-rapido off\|soft\|strong` | Cambia el peso de rapidez para elegir modelo de subagente. Por defecto `off`. |
 
@@ -29,7 +29,7 @@
 |---|---|---|---|
 | Fin de vida (EOL) | HTTP 410 `provider.invalid-request`, “end of life / no longer available / deprecated” | `eol` 24 h | Retry rota con visión/tools/maxEffort; no lo limpia `recordSuccess` |
 | Cuota free | `provider.go-active`, `provider.go-limit`, `free usage limit`, `429`, `quota` | `exhausted` 1 h | Rota al primer fallo y fuerza retry |
-| Timeout transporte | `provider.transport`, `Timed out waiting...` | `stuck` 5 min | Rota; 60 min vetado en la misma sesión; prefiere otro proveedor |
+| Timeout transporte | `provider.transport`, `Timed out waiting...` | `stuck` 5 min | Rota; 60 min vetado en la misma sesión; prefiere otro origen |
 | Fallo interno | `provider.internal` (p.ej. safety screening) | `maxAttempts` 3 y luego rota | Cuenta intentos 2/3 → 3/3; `recordBroken` |
 | Error genérico | otro | `broken` (2 fallos/10 min) | Rotación tras el margen |
 
@@ -68,7 +68,7 @@ Valores por defecto actuales:
 - `freeMax: false` → primaria free pasa por el clasificador; los hijos free siguen
   en `child-max` si `childMaxEffort` está activo.
 - `retrySwitch: false` → no rota modelos en reintentos.
-- Sin activar proveedores ni modelos de pago desde el router: nunca elige pago.
+- Sin activar servicios externos ni modelos de pago desde el router: nunca elige pago.
 
 ## Pruebas (para mantenedores)
 
@@ -92,9 +92,9 @@ Referencias de la skill: `enrutado.md` y `operacion.md` en esta misma carpeta.
 - No hay telemetría propia; el estado es local. La cadena por defecto es local; el clasificador remoto es opt-in y envía mensaje/historial a un servicio externo.
 - La detección de visión en subagentes se basa en el agente y en pistas de imagen del
   prompt, no en adjuntos binarios.
-- Un modelo free cuyo proveedor devuelve errores de visión (`NO-VISION`) pese a
+- Un modelo free cuyo servicio devuelve errores de visión (`NO-VISION`) pese a
   catalogar `image` no puede detectarse desde el router sin una señal explícita.
 - El clasificador puede infravalorar una tarea; con `allowRaise: false` no sube por
   encima de lo ya pedido.
 - Si todo el pool free falla y no hay padre conocido, la sesión puede terminar con el
-  error del proveedor (`retry-exhausted`).
+  error del servicio (`retry-exhausted`).

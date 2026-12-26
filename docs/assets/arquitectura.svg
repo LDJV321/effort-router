@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" viewBox="0 0 980 470" role="img" aria-label="Arquitectura de los dos routers">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/>
+    </marker>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="980" height="470" rx="24" fill="url(#bg3)"/>
+  <text x="42" y="50" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700">Arquitectura: dos routers separados</text>
+  <text x="42" y="74" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">Subagentes eligen modelo free · el razonamiento se decide por sesión</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <!-- Fila 1: razonamiento -->
+    <rect x="42" y="104" width="170" height="76" rx="14" fill="#1e293b" stroke="#334155"/>
+    <text x="127" y="138" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Sesión primaria</text>
+    <text x="127" y="158" text-anchor="middle" fill="#94a3b8" font-size="11">usuario + contexto</text>
+    <line x1="212" y1="142" x2="270" y2="142" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="276" y="96" width="300" height="92" rx="16" fill="#0e2a33" stroke="#115e59"/>
+    <text x="294" y="122" fill="#5eead4" font-size="14" font-weight="700">Router de razonamiento</text>
+    <text x="294" y="144" fill="#cbd5e1" font-size="11">clasificador local o remoto opt-in</text>
+    <text x="294" y="161" fill="#cbd5e1" font-size="11">historial · aprendizaje · piso de sesión</text>
+    <text x="294" y="178" fill="#94a3b8" font-size="10">techo configurable · variante real del modelo</text>
+    <line x1="576" y1="142" x2="634" y2="142" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="640" y="104" width="286" height="76" rx="14" fill="#1e293b" stroke="#334155"/>
+    <text x="783" y="138" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Variante de razonamiento</text>
+    <text x="783" y="158" text-anchor="middle" fill="#94a3b8" font-size="11">nivel · thinking · default</text>
+
+    <!-- Fila 2: subagentes -->
+    <rect x="42" y="238" width="170" height="76" rx="14" fill="#1e293b" stroke="#334155"/>
+    <text x="127" y="272" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Tool subagent</text>
+    <text x="127" y="292" text-anchor="middle" fill="#94a3b8" font-size="11">delegación hija</text>
+    <line x1="212" y1="276" x2="270" y2="276" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="276" y="230" width="300" height="94" rx="16" fill="#172033" stroke="#334155"/>
+    <text x="294" y="256" fill="#93c5fd" font-size="14" font-weight="700">Router de subagentes</text>
+    <text x="294" y="278" fill="#cbd5e1" font-size="11">pool de modelos free · solo free</text>
+    <text x="294" y="295" fill="#cbd5e1" font-size="11">capacidad · visión · contexto · salud</text>
+    <text x="294" y="312" fill="#94a3b8" font-size="10">roles configurables · nunca elige pago</text>
+    <line x1="576" y1="276" x2="634" y2="276" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="640" y="238" width="286" height="76" rx="14" fill="#1e293b" stroke="#334155"/>
+    <text x="783" y="272" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Sesión hija free</text>
+    <text x="783" y="292" text-anchor="middle" fill="#94a3b8" font-size="11">variante máxima del modelo elegido</text>
+
+    <!-- Retry -->
+    <rect x="276" y="360" width="650" height="72" rx="16" fill="#241b2f" stroke="#4c1d95"/>
+    <text x="294" y="386" fill="#d8b4fe" font-size="14" font-weight="700">Retry y rotación</text>
+    <text x="294" y="408" fill="#e2e8f0" font-size="11">EOL · cuota · timeout · error interno · memoria de fallidos por sesión · preferencia por otro origen</text>
+    <text x="294" y="424" fill="#a78bfa" font-size="10">sin reemplazo: vuelve al modelo real del padre. Un modelo de pago pedido por el usuario no se rota.</text>
+    <line x1="610" y1="360" x2="610" y2="328" stroke="#64748b" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+  </g>
+</svg>

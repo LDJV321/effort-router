@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="470" viewBox="0 0 940 470" role="img" aria-label="Flujo de decisión del router de subagentes">
+  <defs>
+    <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#64748b"/>
+    </marker>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="940" height="470" rx="24" fill="url(#bg4)"/>
+  <text x="42" y="48" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">Flujo de decisión de una delegación</text>
+  <text x="42" y="72" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="12">Reglas R1–R13 en orden; la primera que decide manda</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="12">
+    <rect x="42" y="106" width="250" height="58" rx="12" fill="#172033" stroke="#334155"/>
+    <text x="167" y="130" text-anchor="middle" fill="#f8fafc" font-weight="700">Inicio: input.subagent</text>
+    <text x="167" y="149" text-anchor="middle" fill="#94a3b8" font-size="10">agente + prompt + model opcional</text>
+
+    <rect x="342" y="106" width="250" height="58" rx="12" fill="#0e2a33" stroke="#115e59"/>
+    <text x="467" y="130" text-anchor="middle" fill="#5eead4" font-weight="700">R1 · ¿model explícito?</text>
+    <text x="467" y="149" text-anchor="middle" fill="#94a3b8" font-size="10">validar catálogo completo</text>
+    <line x1="292" y1="135" x2="334" y2="135" stroke="#64748b" stroke-width="2" marker-end="url(#arrow2)"/>
+
+    <rect x="642" y="106" width="250" height="58" rx="12" fill="#1e293b" stroke="#334155"/>
+    <text x="767" y="130" text-anchor="middle" fill="#f8fafc" font-weight="700">Respetar modelo pedido</text>
+    <text x="767" y="149" text-anchor="middle" fill="#94a3b8" font-size="10">si existe; si no, parent-model-missing</text>
+    <line x1="592" y1="135" x2="634" y2="135" stroke="#64748b" stroke-width="2" marker-end="url(#arrow2)"/>
+
+    <rect x="342" y="206" width="250" height="58" rx="12" fill="#172033" stroke="#334155"/>
+    <text x="467" y="230" text-anchor="middle" fill="#f8fafc" font-weight="700">R2/R3 · solo free + tools</text>
+    <text x="467" y="249" text-anchor="middle" fill="#94a3b8" font-size="10">sin herramientas: descartado</text>
+    <line x1="467" y1="164" x2="467" y2="198" stroke="#64748b" stroke-width="2" marker-end="url(#arrow2)"/>
+
+    <rect x="42" y="206" width="250" height="58" rx="12" fill="#241b2f" stroke="#4c1d95"/>
+    <text x="167" y="230" text-anchor="middle" fill="#d8b4fe" font-weight="700">R4 · visión si hace falta</text>
+    <text x="167" y="249" text-anchor="middle" fill="#94a3b8" font-size="10">agente visual o pistas de imagen</text>
+    <line x1="342" y1="235" x2="300" y2="235" stroke="#64748b" stroke-width="2" marker-end="url(#arrow2)"/>
+
+    <rect x="642" y="206" width="250" height="58" rx="12" fill="#172033" stroke="#334155"/>
+    <text x="767" y="230" text-anchor="middle" fill="#f8fafc" font-weight="700">R5 · rol del agente</text>
+    <text x="767" y="249" text-anchor="middle" fill="#94a3b8" font-size="10">bounded / writer / system / unknown</text>
+    <line x1="592" y1="235" x2="634" y2="235" stroke="#64748b" stroke-width="2" marker-end="url(#arrow2)"/>
+
+    <rect x="642" y="306" width="250" height="58" rx="12" fill="#0e2a33" stroke="#115e59"/>
+    <text x="767" y="330" text-anchor="middle" fill="#5eead4" font-weight="700">R6–R10 · elegir free</text>
+    <text x="767" y="349" text-anchor="middle" fill="#94a3b8" font-size="10">capacidad · contexto · banda de tamaño</text>
+    <line x1="767" y1="264" x2="767" y2="298" stroke="#64748b" stroke-width="2" marker-end="url(#arrow2)"/>
+
+    <rect x="342" y="306" width="250" height="58" rx="12" fill="#172033" stroke="#334155"/>
+    <text x="467" y="330" text-anchor="middle" fill="#f8fafc" font-weight="700">R11 · variante máxima real</text>
+    <text x="467" y="349" text-anchor="middle" fill="#94a3b8" font-size="10">nivel · thinking · default</text>
+    <line x1="642" y1="335" x2="600" y2="335" stroke="#64748b" stroke-width="2" marker-end="url(#arrow2)"/>
+
+    <rect x="42" y="306" width="250" height="58" rx="12" fill="#172033" stroke="#334155"/>
+    <text x="167" y="330" text-anchor="middle" fill="#f8fafc" font-weight="700">R13 · salud del pool</text>
+    <text x="167" y="349" text-anchor="middle" fill="#94a3b8" font-size="10">cuota · timeout · roto · EOL</text>
+    <line x1="342" y1="335" x2="300" y2="335" stroke="#64748b" stroke-width="2" marker-end="url(#arrow2)"/>
+
+    <rect x="42" y="396" width="850" height="50" rx="12" fill="#1e293b" stroke="#334155"/>
+    <text x="467" y="418" text-anchor="middle" fill="#cbd5e1">R12 · si no hay candidato válido: dejar el modelo del padre · R14 · retry conserva visión/tools y rota solo lo elegido por el router</text>
+    <text x="467" y="435" text-anchor="middle" fill="#94a3b8" font-size="10">Nunca se elige un modelo de pago automáticamente</text>
+  </g>
+</svg>
