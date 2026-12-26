@@ -1,0 +1,18 @@
+# Dependencias
+node_modules/
+
+# Estado y registros locales
+*.log
+.env
+.env.*
+!.env.example
+
+# Tests y cobertura
+coverage/
+.nyc_output/
+
+# Editores y sistema operativo
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
